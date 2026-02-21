@@ -2,7 +2,7 @@ defaultNamespace: keycloak
 
 helm:
   repo: https://charts.bitnami.com/bitnami
-  chart: bitnami/keycloak
+  chart: keycloak
   releaseName: keycloak
   version: 25.2.0
   valuesFile:
