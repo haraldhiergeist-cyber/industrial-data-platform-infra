@@ -3,9 +3,9 @@ auth:
   adminPassword: "\$20HHagsfw3"
 
 image:
-  registry: docker.io
-  repository: bitnami/keycloak
-  tag: 26.3.3-debian-12-r0
+  registry: quay.io
+  repository: keycloak/keycloak
+  tag: 26.1.1
 
 postgresql:
   enabled: false
