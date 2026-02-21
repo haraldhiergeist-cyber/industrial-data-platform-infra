@@ -1,0 +1,8 @@
+defaultNamespace: keycloak
+
+helm:
+  repo: https://charts.bitnami.com/bitnami
+  chart: keycloak
+  releaseName: keycloak
+  values:
+    - values.yaml

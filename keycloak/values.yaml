@@ -1,0 +1,62 @@
+auth:
+  adminUser: admin
+  adminPassword: "$20HHagsfw3"
+
+postgresql:
+  enabled: false
+
+ingress:
+  enabled: true
+  ingressClassName: nginx
+  hostname: keycloak.cluster.lab
+  path: /
+  pathType: Prefix
+  tls: true
+  extraTls:
+    - hosts:
+        - keycloak.cluster.lab
+      secretName: keycloak-tls
+
+extraEnvVars:
+  - name: KC_DB
+    value: "postgres"
+
+  - name: KC_DB_URL_HOST
+    valueFrom:
+      secretKeyRef:
+        name: keycloak-db
+        key: DB_HOST
+  - name: KC_DB_URL_PORT
+    valueFrom:
+      secretKeyRef:
+        name: keycloak-db
+        key: DB_PORT
+  - name: KC_DB_URL_DATABASE
+    valueFrom:
+      secretKeyRef:
+        name: keycloak-db
+        key: DB_NAME
+  - name: KC_DB_USERNAME
+    valueFrom:
+      secretKeyRef:
+        name: keycloak-db
+        key: DB_USER
+  - name: KC_DB_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: keycloak-db
+        key: DB_PASSWORD
+
+  - name: KC_HOSTNAME
+    value: "keycloak.cluster.lab"
+
+  - name: KC_PROXY_HEADERS
+    value: "xforwarded"
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
