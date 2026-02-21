@@ -2,8 +2,8 @@ defaultNamespace: keycloak
 
 helm:
   repo: https://charts.bitnami.com/bitnami
-  chart: keycloak
+  chart: bitnami/keycloak
   releaseName: keycloak
-  version: 24.4.0
+  version: 25.2.0
   valuesFile:
     - values.yaml
