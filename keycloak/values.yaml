@@ -16,6 +16,7 @@ externalDatabase:
   user: ""
   password: ""
   database: ""
+  existingSecret: ""
 
 ingress:
   enabled: true
