@@ -13,10 +13,10 @@ postgresql:
 externalDatabase:
   host: postgres.cluster.lab
   port: 5432
-  user: ""
-  password: ""
-  database: ""
-  existingSecret: ""
+  user: "keycloak
+  password: "keycloak
+  database: "keycloak
+  existingSecret: "\$20HHagsfw3"
 
 ingress:
   enabled: true
