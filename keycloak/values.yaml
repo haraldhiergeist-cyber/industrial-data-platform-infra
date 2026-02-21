@@ -1,6 +1,6 @@
 auth:
   adminUser: admin
-  adminPassword: "$20HHagsfw3"
+  adminPassword: "\$20HHagsfw3"
 
 image:
   registry: docker.io
@@ -9,6 +9,13 @@ image:
 
 postgresql:
   enabled: false
+
+externalDatabase:
+  host: postgres.cluster.lab
+  port: 5432
+  user: ""
+  password: ""
+  database: ""
 
 ingress:
   enabled: true
@@ -55,8 +62,14 @@ extraEnvVars:
   - name: KC_HOSTNAME
     value: "keycloak.cluster.lab"
 
+  - name: KC_PROXY
+    value: "edge"
+
   - name: KC_PROXY_HEADERS
     value: "xforwarded"
+
+  - name: KC_HOSTNAME_STRICT_HTTPS
+    value: "true"
 
 resources:
   requests:

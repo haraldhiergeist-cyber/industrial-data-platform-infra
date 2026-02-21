@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  DB_HOST: cG9zdGdyZXMuY2x1c3Rlci5sYWIKICAtLWZyb20tbGl0ZXJhbD1EQl9QT1JUPTU0MzIgXAogIC0tZnJvbS1saXRlcmFsPURCX05BTUU9a2V5Y2xvYWsgXAogIC0tZnJvbS1saXRlcmFsPURCX1VTRVI9a2V5Y2xvYWsgXAogIC0tZnJvbS1saXRlcmFsPURCX1BBU1NXT1JEPTBISGFnc2Z3MyQ=
+kind: Secret
+metadata:
+  creationTimestamp: "2026-02-20T16:22:11Z"
+  name: keycloak-db
+  namespace: keycloak
+  resourceVersion: "6452248"
+  uid: f82ab3f4-ba4e-4202-8c2e-97420a6c8666
+type: Opaque
