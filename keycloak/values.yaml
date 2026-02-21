@@ -2,10 +2,23 @@ auth:
   adminUser: admin
   adminPassword: "\$20HHagsfw3"
 
+global:
+  imageRegistry: quay.io
+
 image:
   registry: quay.io
-  repository: keycloak/keycloak
-  tag: 26.1.1
+  repository: bitnami/keycloak
+  tag: 26.3.3
+
+postgresql:
+  enabled: false
+
+initContainers:
+  prepare-write-dirs:
+    image:
+      registry: quay.io
+      repository: bitnami/keycloak
+      tag: 26.3.3
 
 postgresql:
   enabled: false
