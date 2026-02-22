@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+  namespace: keycloak
+  labels:
+    app: keycloak
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keycloak
+  template:
+    metadata:
+      labels:
+        app: keycloak
+    spec:
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.5.3
+          imagePullPolicy: IfNotPresent
+          command: ["/opt/keycloak/bin/kc.sh"]
+          args: ["start"]
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            # --- Database (external Postgres)
+            - name: KC_DB
+              value: postgres
+            - name: KC_DB_URL_HOST
+              value: postgres.cluster.lab
+            - name: KC_DB_URL_PORT
+              value: "5432"
+            - name: KC_DB_URL_DATABASE
+              value: keycloak
+            - name: KC_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-db-secret
+                  key: username
+            - name: KC_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-db-secret
+                  key: password
+
+            # --- Reverse proxy / HTTPS via ingress-nginx
+            - name: KC_PROXY
+              value: edge
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
+            - name: KC_HOSTNAME
+              value: keycloak.cluster.lab
+            - name: KC_HOSTNAME_STRICT
+              value: "true"
+
+            # --- HTTP inside cluster (Ingress terminates TLS)
+            - name: KC_HTTP_ENABLED
+              value: "true"
+            - name: KC_HTTP_PORT
+              value: "8080"
+
+            # Optional but useful
+            - name: KC_HEALTH_ENABLED
+              value: "true"
+
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1"
+              memory: "2Gi"
+
+          # So wie es bei dir lief (reproduzierbar).
+          # Später kann man das härten (non-root), wenn gewünscht.
+          securityContext:
+            allowPrivilegeEscalation: true
+            privileged: true
+            runAsUser: 0
+            runAsGroup: 0
+      securityContext:
+        fsGroup: 0

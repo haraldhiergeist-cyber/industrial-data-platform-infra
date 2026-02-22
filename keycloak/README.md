@@ -1,12 +1,26 @@
-\# Keycloak (cluster.lab)
+# Keycloak (cluster.lab)
 
+## Endpoint
+https://keycloak.cluster.lab
 
+## Ingress
+ingress-nginx, TLS via secret `keycloak-tls`.
 
-Ingress: https://keycloak.cluster.lab/
+## Database
+External Postgres:
+- host: postgres.cluster.lab
+- port: 5432
+- db: keycloak
+Credentials via secret `keycloak-db-secret` (username/password).
 
-DB: external Postgres (secret keycloak-db)
+## Proxy / Headers
+Keycloak läuft hinter nginx Ingress:
+- KC_PROXY=edge
+- KC_PROXY_HEADERS=xforwarded
+- KC_HOSTNAME=keycloak.cluster.lab
+- KC_HOSTNAME_STRICT=true
 
-TLS: secret keycloak-tls
-
+## Apply (manual)
+kubectl apply -k keycloak/base
 
 
