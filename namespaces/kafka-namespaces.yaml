@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kafka
+  labels:
+    app.kubernetes.io/name: strimzi
+    app.kubernetes.io/part-of: industrial-data-platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: industrial-messaging
+  labels:
+    app.kubernetes.io/name: kafka
+    app.kubernetes.io/part-of: industrial-data-platform
