@@ -1,0 +1,22 @@
+apiVersion: infinispan.org/v1
+kind: Infinispan
+metadata:
+  name: industrial-infinispan
+  namespace: infinispan
+  labels:
+    app.kubernetes.io/name: infinispan
+    app.kubernetes.io/part-of: industrial-data-platform
+spec:
+  replicas: 2
+  service:
+    type: DataGrid
+  container:
+    cpu: "1000m"
+    memory: 2Gi
+  expose:
+    type: Route
+  security:
+    endpointEncryption:
+      type: None
+  dependencies:
+    volumeClaimName: ""
