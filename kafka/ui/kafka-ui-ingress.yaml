@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kafka-ui
+  namespace: kafka
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - kafka-ui.cluster.lab
+      secretName: kafka-ui-tls
+  rules:
+    - host: kafka-ui.cluster.lab
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kafka-ui
+                port:
+                  number: 80
