@@ -1,16 +1,18 @@
-apiVersion: kafka.strimzi.io/v1beta2
+apiVersion: kafka.strimzi.io/v1
 kind: Kafka
 metadata:
   name: industrial-kafka
-  namespace: industrial-messaging
+  namespace: kafka
   labels:
     app.kubernetes.io/name: kafka
     app.kubernetes.io/part-of: industrial-data-platform
+  annotations:
+    strimzi.io/node-pools: enabled
+    strimzi.io/kraft: enabled
 spec:
   kafka:
     version: 4.1.0
     metadataVersion: 4.1-IV1
-    replicas: 3
     listeners:
       - name: plain
         port: 9092
@@ -28,26 +30,6 @@ spec:
       min.insync.replicas: 2
       inter.broker.protocol.version: "4.1"
       auto.create.topics.enable: false
-    storage:
-      type: jbod
-      volumes:
-        - id: 0
-          type: persistent-claim
-          size: 50Gi
-          deleteClaim: false
-          kraftMetadata: shared
-    resources:
-      requests:
-        cpu: "500m"
-        memory: 2Gi
-      limits:
-        cpu: "2"
-        memory: 4Gi
-    template:
-      pod:
-        metadata:
-          labels:
-            app.kubernetes.io/component: broker
   entityOperator:
     topicOperator: {}
     userOperator: {}
