@@ -5,7 +5,7 @@ Platform**.
 
 This repository contains the Kubernetes, container, and GitOps
 configuration required to run the platform components such as Kafka,
-Infinispan, PostgreSQL, and the application services.
+Redis, PostgreSQL, and the application services.
 
 The infrastructure is designed to support a cloud-native, event-driven
 industrial data platform that collects and processes PLC data.
@@ -17,12 +17,12 @@ application services.
 
 Main responsibilities:
 
--   container orchestration
--   messaging infrastructure
--   distributed state storage
--   database persistence
--   deployment automation
--   GitOps based configuration management
+* container orchestration
+* messaging infrastructure
+* distributed state storage
+* database persistence
+* deployment automation
+* GitOps based configuration management
 
 ## Platform Architecture
 
@@ -33,7 +33,7 @@ The infrastructure layer provides the following services:
 
 PLC / Simulator │ ▼ Application Services (Spring Boot + Camel + PLC4X) │
 ▼ Kafka (Event Streaming) │ ├── Historian Service → PostgreSQL │ └──
-State Services → Infinispan
+State Services → Redis
 
 All components are deployed and managed through Kubernetes and GitOps
 workflows.
@@ -46,10 +46,10 @@ Container orchestration platform used to deploy and manage all services.
 
 Responsibilities:
 
--   container scheduling
--   service networking
--   scaling
--   configuration management
+* container scheduling
+* service networking
+* scaling
+* configuration management
 
 ### Kafka
 
@@ -57,19 +57,19 @@ Event streaming platform used for asynchronous data processing.
 
 Responsibilities:
 
--   event distribution
--   decoupling services
--   reliable data pipelines
+* event distribution
+* decoupling services
+* reliable data pipelines
 
-### Infinispan
+### Redis
 
-In-memory data grid used for storing the **current machine state**.
+In-memory key value store used for storing the **current machine state**.
 
 Responsibilities:
 
--   fast state access
--   distributed caching
--   low latency queries
+* fast state access
+* distributed caching
+* low latency queries
 
 ### PostgreSQL
 
@@ -77,9 +77,9 @@ Relational database used for historical data storage.
 
 Responsibilities:
 
--   event persistence
--   historical queries
--   reporting data
+* event persistence
+* historical queries
+* reporting data
 
 ### GitOps (Fleet)
 
@@ -88,15 +88,15 @@ workflows.
 
 Responsibilities:
 
--   version-controlled deployments
--   automated synchronization
--   reproducible environments
+* version-controlled deployments
+* automated synchronization
+* reproducible environments
 
 ## Repository Structure
 
 industrial-data-platform-infra
 
-├── kafka ├── infinispan ├── postgres ├── namespaces ├── monitoring └──
+├── kafka ├── redis ├── postgres ├── namespaces ├── monitoring └──
 fleet
 
 Each directory contains Kubernetes manifests, Helm charts, or
@@ -108,18 +108,18 @@ Infrastructure is defined as code and managed through Git.
 
 Key principles:
 
--   declarative configuration
--   reproducible deployments
--   environment consistency
--   automated rollouts
+* declarative configuration
+* reproducible deployments
+* environment consistency
+* automated rollouts
 
 ## Target Platform
 
 The infrastructure is designed to run on:
 
--   Kubernetes
--   Rancher-managed clusters
--   on-premise or private cloud environments
+* Kubernetes
+* Rancher-managed clusters
+* on-premise or private cloud environments
 
 ## Purpose of this Repository
 
@@ -137,3 +137,4 @@ and processing.
 
 This repository is provided as a technical showcase and reference
 architecture.
+
