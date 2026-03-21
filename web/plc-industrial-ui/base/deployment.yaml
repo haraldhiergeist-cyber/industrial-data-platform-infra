@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: plc-industrial-ui
-          image: harbor.cluster.lab/library/plc-industrial-ui:latest
+          image: harbor.cluster.lab/industrial/plc-industrial-ui:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 80
