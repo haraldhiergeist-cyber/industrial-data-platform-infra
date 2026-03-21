@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: plc-industrial-ui
+  namespace: industrial
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - plc-ui.cluster.lab
+      secretName: cluster-lab-tls
+  rules:
+    - host: plc-ui.cluster.lab
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plc-industrial-ui
+                port:
+                  number: 80

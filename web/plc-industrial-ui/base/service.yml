@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: plc-industrial-ui
+  namespace: industrial
+  labels:
+    app: plc-industrial-ui
+spec:
+  selector:
+    app: plc-industrial-ui
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
+  type: ClusterIP
