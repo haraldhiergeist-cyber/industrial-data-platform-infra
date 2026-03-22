@@ -1,0 +1,4 @@
+defaultNamespace: industrial
+
+kustomize:
+  dir: overlays/dev
