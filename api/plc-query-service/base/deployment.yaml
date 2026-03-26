@@ -37,7 +37,7 @@ spec:
 
           startupProbe:
             httpGet:
-              path: /actuator/health
+              path: /actuator/health/readiness
               port: 8080
             failureThreshold: 18
             periodSeconds: 5
