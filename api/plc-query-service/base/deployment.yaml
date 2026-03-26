@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plc-query-service
+  labels:
+    app: plc-query-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: plc-query-service
+  template:
+    metadata:
+      labels:
+        app: plc-query-service
+    spec:
+      containers:
+        - name: plc-query-service
+          image: harbor.cluster.lab/industrial/plc-query-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: kubernetes
+            - name: SERVER_PORT
+              value: "8080"
+
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: kafka-kafka-bootstrap.kafka:9092
+
+            - name: SPRING_DATA_REDIS_HOST
+              value: redis.redis.svc.cluster.local
+            - name: SPRING_DATA_REDIS_PORT
+              value: "6379"
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
