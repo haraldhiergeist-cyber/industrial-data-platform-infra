@@ -5,4 +5,4 @@ resources:
   - ../../base
 images:
   - name: harbor.cluster.lab/industrial/plc-persist-service
-    newTag: cbd2f449
+    newTag: c8bd83c3
