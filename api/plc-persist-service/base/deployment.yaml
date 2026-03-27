@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plc-persist-service
+  labels:
+    app: plc-persist-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: plc-persist-service
+  template:
+    metadata:
+      labels:
+        app: plc-persist-service
+    spec:
+      containers:
+        - name: plc-persist-service
+          image: harbor.cluster.lab/industrial/plc-persist-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: kubernetes
+            - name: SERVER_PORT
+              value: "8080"
+
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: industrial-kafka-kafka-bootstrap:9092
+
+
+          startupProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            failureThreshold: 12
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 70
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 90
+            periodSeconds: 15
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
