@@ -35,22 +35,27 @@ spec:
 
           startupProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /actuator/health/liveness
               port: 8080
-            failureThreshold: 10
             periodSeconds: 5
-          readinessProbe:
-            httpGet:
-              path: /actuator/health/readiness
-              port: 8080
-            initialDelaySeconds: 35
-            periodSeconds: 10
+            failureThreshold: 20
+            timeoutSeconds: 2
+
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
               port: 8080
-            initialDelaySeconds: 45
             periodSeconds: 15
+            failureThreshold: 3
+            timeoutSeconds: 2
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 6
+            timeoutSeconds: 2
 
           resources:
             requests:
