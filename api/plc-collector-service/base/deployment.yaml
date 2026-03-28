@@ -31,7 +31,7 @@ spec:
               value: industrial-kafka-kafka-bootstrap.kafka.svc.cluster.local:9092
 
             - name: PLC
-              value: DESKTOP-I6L4OTM
+              value: 192.168.0.74
 
           startupProbe:
             httpGet:
