@@ -5,4 +5,4 @@ resources:
   - ../../base
 images:
   - name: harbor.cluster.lab/industrial/plc-collector-service
-    newTag: 9d097d3e
+    newTag: 60411f04
