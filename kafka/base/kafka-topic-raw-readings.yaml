@@ -1,7 +1,7 @@
 apiVersion: kafka.strimzi.io/v1beta2
 kind: KafkaTopic
 metadata:
-  name: plc-machine-events
+  name: plc.raw.readings
   namespace: kafka
   labels:
     strimzi.io/cluster: industrial-kafka
