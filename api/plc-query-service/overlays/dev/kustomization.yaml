@@ -5,4 +5,4 @@ resources:
   - ../../base
 images:
   - name: harbor.cluster.lab/industrial/plc-query-service
-    newTag: c6defc8e
+    newTag: 95f77952
