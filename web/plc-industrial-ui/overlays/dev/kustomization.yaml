@@ -5,4 +5,4 @@ resources:
   - ../../base
 images:
   - name: harbor.cluster.lab/industrial/plc-industrial-ui
-    newTag: bc3cb401
+    newTag: fb247b1e
